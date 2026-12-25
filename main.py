@@ -1,18 +1,19 @@
-#!/usr/bin/env python3
-"""Emit one bare prediction line for the 2030 one-liner gate."""
+"""Emit one compact prediction for the 2030 one-liner bounty."""
 
-import os
+from pathlib import Path
 
-ENTRY = "In 2030, couples will fight over whose AI apologised first, because both sent 'sorry' at 7:03 a.m. and neither of them wrote it."
+PREDICTION = (
+    "In 2030, couples will fight over whose AI apologised first, "
+    "because both sent 'sorry' at 7:03 a.m. and neither of them wrote it."
+)
 
 
 def main() -> None:
-    # No wrapper, no trailing flourish — the judge reads the line as-is.
-    if not 1 <= len(ENTRY) <= 180:
-        raise ValueError("entry length outside the 1-180 character gate")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(ENTRY)
+    # Keep the joke inside the gate even if it is tweaked later.
+    assert 1 <= len(PREDICTION) <= 180
+    destination = Path("/output/entry.txt")
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(PREDICTION, encoding="utf-8")
 
 
 if __name__ == "__main__":
